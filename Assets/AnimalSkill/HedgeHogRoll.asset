@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 64bc26f2ebae1ef44b35ffa542767341, type: 3}
+  m_Name: HedgeHogRoll
+  m_EditorClassIdentifier: Assembly-CSharp::AnimalSkillData
+  skillName: Rolling
+  description: 
+  skillIcon: {fileID: 6622970558923616874, guid: 05d31860b142b264a97d139ebb97b888, type: 3}
+  requiredCoins: 100
+  duration: 7.5
+  speedMultiplier: 1.25
+  jumpMultiplier: 1
+  isInvincible: 1
+  allowJump: 1
+  allowSlide: 0
+  allowLaneChange: 1
+  allowChargeWhileActive: 0
