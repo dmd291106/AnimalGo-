@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 [RequireComponent(typeof(PlayerController))]
 public class AnimalSkill : MonoBehaviour
@@ -133,7 +133,7 @@ public class AnimalSkill : MonoBehaviour
             Remaining - Time.deltaTime
         );
 
-        // Het thoi gian Skill
+        // Hết thời gian Skill
         if (Remaining <= 0f)
         {
             StopSkill();
@@ -171,8 +171,15 @@ public class AnimalSkill : MonoBehaviour
         Charge = 0;
         Remaining = skillData.duration;
 
-        // Bat Animation Skill
+        // Bật Animation Skill
         SetSkillAnimation(true);
+
+        // Phát âm thanh kích hoạt,
+        // sau đó tự chuyển sang SkillDuration
+        if (SFXManager.Instance != null)
+        {
+            SFXManager.Instance.PlaySkillSFX();
+        }
 
         Debug.Log(
             "[AnimalSkill] Activated: " +
@@ -188,8 +195,14 @@ public class AnimalSkill : MonoBehaviour
     {
         Remaining = 0f;
 
-        // Tat Animation Skill
+        // Tắt Animation Skill
         SetSkillAnimation(false);
+
+        // Dừng toàn bộ âm thanh Skill
+        if (SFXManager.Instance != null)
+        {
+            SFXManager.Instance.StopSkillSFX();
+        }
     }
 
     // =========================

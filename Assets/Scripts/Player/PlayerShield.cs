@@ -52,6 +52,9 @@ public class PlayerShield : MonoBehaviour
             shieldEffect.SetActive(true);
         }
 
+        // Phát SFX kích hoạt Booster
+        SFXManager.Instance?.PlayBoosterActivate();
+
         Debug.Log("[SHIELD] Đã kích hoạt!");
     }
 
@@ -74,6 +77,9 @@ public class PlayerShield : MonoBehaviour
 
         // Phát hiệu ứng vỡ khiên
         PlayShieldBreakVFX();
+
+        // Phát âm thanh vỡ khiên
+        SFXManager.Instance?.PlayShieldBreak();
 
         // Tắt khiên sau khi chặn va chạm
         DeactivateShield();

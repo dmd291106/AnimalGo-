@@ -1,5 +1,4 @@
-
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.Events;
 using System;
 
@@ -14,6 +13,7 @@ public class ObjectiveManager : MonoBehaviour
     [SerializeField] private LevelData currentLevelData;
     [SerializeField] private int currentProgress;
     [SerializeField] private bool isCompleted;
+    [SerializeField] private bool isEndlessMode;
 
     [Header("Events")]
     public UnityEvent onObjectiveCompleted;
@@ -26,6 +26,7 @@ public class ObjectiveManager : MonoBehaviour
     public LevelData CurrentLevelData => currentLevelData;
     public int CurrentProgress => currentProgress;
     public bool IsCompleted => isCompleted;
+    public bool IsEndlessMode => isEndlessMode;
 
     private void Awake()
     {
@@ -37,6 +38,10 @@ public class ObjectiveManager : MonoBehaviour
         InitializeObjective();
     }
 
+    // =========================
+    // INITIALIZE OBJECTIVE
+    // =========================
+
     private void InitializeObjective()
     {
         int levelNumber = 1;
@@ -46,6 +51,30 @@ public class ObjectiveManager : MonoBehaviour
             levelNumber = LevelManager.Instance.CurrentLevel;
         }
 
+        // Reset dữ liệu nhiệm vụ
+        currentLevelData = null;
+        currentProgress = 0;
+        timer = 0f;
+        isCompleted = false;
+        isTracking = false;
+
+        // Kiểm tra chế độ Endless
+        isEndlessMode =
+            levelNumber == LevelManager.EndlessLevel;
+
+        // Endless không có nhiệm vụ
+        if (isEndlessMode)
+        {
+            OnProgressChanged?.Invoke();
+
+            Debug.Log(
+                "[ObjectiveManager] Endless Mode - No Objective"
+            );
+
+            return;
+        }
+
+        // Tìm dữ liệu Level thông thường
         currentLevelData = Array.Find(
             levels,
             data => data != null &&
@@ -54,25 +83,34 @@ public class ObjectiveManager : MonoBehaviour
 
         if (currentLevelData == null)
         {
-            Debug.LogError("Level Data not found: " + levelNumber);
+            Debug.LogError(
+                "Level Data not found: " + levelNumber
+            );
+
             return;
         }
 
-        currentProgress = 0;
-        timer = 0f;
-        isCompleted = false;
         isTracking = true;
 
         OnProgressChanged?.Invoke();
 
         Debug.Log("Level: " + levelNumber);
-        Debug.Log("Objective: " +
-            currentLevelData.objectiveDescription);
+
+        Debug.Log(
+            "Objective: " +
+            currentLevelData.objectiveDescription
+        );
     }
+
+    // =========================
+    // UPDATE SURVIVE TIMER
+    // =========================
 
     private void Update()
     {
-        if (!isTracking || isCompleted ||
+        if (isEndlessMode ||
+            !isTracking ||
+            isCompleted ||
             currentLevelData == null)
             return;
 
@@ -81,18 +119,34 @@ public class ObjectiveManager : MonoBehaviour
         {
             timer += Time.deltaTime;
 
-            while (timer >= 1f && !isCompleted)
+            while (timer >= 1f &&
+                   !isCompleted &&
+                   isTracking)
             {
                 timer -= 1f;
-                AddProgress(ObjectiveType.SurviveTime, 1);
+
+                AddProgress(
+                    ObjectiveType.SurviveTime,
+                    1
+                );
             }
         }
     }
 
-    public void AddProgress(ObjectiveType type, int amount = 1)
+    // =========================
+    // ADD OBJECTIVE PROGRESS
+    // =========================
+
+    public void AddProgress(
+        ObjectiveType type,
+        int amount = 1)
     {
-        if (!isTracking || isCompleted ||
-            currentLevelData == null || amount <= 0)
+        // Endless không tính tiến độ nhiệm vụ
+        if (isEndlessMode ||
+            !isTracking ||
+            isCompleted ||
+            currentLevelData == null ||
+            amount <= 0)
             return;
 
         if (currentLevelData.objectiveType != type)
@@ -105,15 +159,23 @@ public class ObjectiveManager : MonoBehaviour
 
         OnProgressChanged?.Invoke();
 
-        if (currentProgress >= currentLevelData.targetAmount)
+        if (currentProgress >=
+            currentLevelData.targetAmount)
         {
             CompleteObjective();
         }
     }
 
+    // =========================
+    // COMPLETE OBJECTIVE
+    // =========================
+
     private void CompleteObjective()
     {
-        if (isCompleted)
+        // Endless không thể hoàn thành nhiệm vụ
+        if (isEndlessMode ||
+            isCompleted ||
+            currentLevelData == null)
             return;
 
         isCompleted = true;
@@ -129,29 +191,54 @@ public class ObjectiveManager : MonoBehaviour
         onObjectiveCompleted?.Invoke();
     }
 
+    // =========================
+    // STOP TRACKING
+    // =========================
+
     public void StopTracking()
     {
         isTracking = false;
     }
 
+    // =========================
+    // RESUME TRACKING
+    // =========================
+
     public void ResumeTracking()
     {
-        if (!isCompleted && currentLevelData != null)
+        if (isEndlessMode)
+            return;
+
+        if (!isCompleted &&
+            currentLevelData != null)
+        {
             isTracking = true;
+        }
     }
+
+    // =========================
+    // TEST OBJECTIVE
+    // =========================
 
     [ContextMenu("Test Add Progress")]
     private void TestAddProgress()
     {
-        if (Application.isPlaying && currentLevelData != null)
+        if (Application.isPlaying &&
+            !isEndlessMode &&
+            currentLevelData != null)
         {
-            AddProgress(currentLevelData.objectiveType, 1);
+            AddProgress(
+                currentLevelData.objectiveType,
+                1
+            );
         }
     }
 
     private void OnDestroy()
     {
         if (Instance == this)
+        {
             Instance = null;
+        }
     }
 }

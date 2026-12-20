@@ -1,10 +1,11 @@
-
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class LevelManager : MonoBehaviour
 {
     public static LevelManager Instance { get; private set; }
+
+    public const int EndlessLevel = 0;
 
     [Header("Level Settings")]
     [SerializeField] private int totalLevels = 5;
@@ -14,6 +15,9 @@ public class LevelManager : MonoBehaviour
     public int HighestUnlockedLevel { get; private set; }
     public int HighestCompletedLevel { get; private set; }
     public int CurrentLevel { get; private set; }
+
+    // Kiểm tra chế độ Endless
+    public bool IsEndlessMode => CurrentLevel == EndlessLevel;
 
     private void Awake()
     {
@@ -42,6 +46,10 @@ public class LevelManager : MonoBehaviour
 
     public bool IsUnlocked(int level)
     {
+        // Endless luôn mở khóa
+        if (level == EndlessLevel)
+            return true;
+
         return level >= 1 &&
                level <= totalLevels &&
                level <= HighestUnlockedLevel;
@@ -49,7 +57,12 @@ public class LevelManager : MonoBehaviour
 
     public bool IsCompleted(int level)
     {
+        // Endless không có trạng thái hoàn thành
+        if (level == EndlessLevel)
+            return false;
+
         return level >= 1 &&
+               level <= totalLevels &&
                level <= HighestCompletedLevel;
     }
 
@@ -70,7 +83,25 @@ public class LevelManager : MonoBehaviour
         PlayerPrefs.SetInt("CurrentLevel", level);
         PlayerPrefs.Save();
 
+        if (IsEndlessMode)
+        {
+            Debug.Log("[LevelManager] Starting Endless Mode");
+        }
+        else
+        {
+            Debug.Log("[LevelManager] Starting Level " + level);
+        }
+
         LoadSceneWithLoading(gameplayScene);
+    }
+
+    // =========================
+    // LOAD ENDLESS MODE
+    // =========================
+
+    public void LoadEndlessMode()
+    {
+        LoadLevel(EndlessLevel);
     }
 
     public void PlayCurrentLevel()
@@ -84,6 +115,7 @@ public class LevelManager : MonoBehaviour
 
     public void RestartLevel()
     {
+        // Giữ nguyên chế độ hiện tại
         LoadLevel(CurrentLevel);
     }
 
@@ -93,6 +125,13 @@ public class LevelManager : MonoBehaviour
 
     public void NextLevel()
     {
+        // Endless không có Level tiếp theo
+        if (IsEndlessMode)
+        {
+            RestartLevel();
+            return;
+        }
+
         if (CurrentLevel >= totalLevels)
         {
             ReturnHome();
@@ -113,8 +152,17 @@ public class LevelManager : MonoBehaviour
 
     public void CompleteLevel()
     {
+        // Endless không được tính hoàn thành Level
+        if (IsEndlessMode)
+            return;
+
+        if (CurrentLevel < 1 || CurrentLevel > totalLevels)
+            return;
+
         HighestCompletedLevel = Mathf.Max(
-            HighestCompletedLevel, CurrentLevel);
+            HighestCompletedLevel,
+            CurrentLevel
+        );
 
         HighestUnlockedLevel = Mathf.Clamp(
             Mathf.Max(

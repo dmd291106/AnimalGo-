@@ -28,6 +28,60 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
+--- !u!114 &-8592075671874839553
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Skill/SFX_SkillActivate
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Skill/SFX_SkillActivate
+  Guid:
+    Data1: -801151599
+    Data2: 1090586811
+    Data3: 898884993
+    Data4: -814159098
+  Banks:
+  - {fileID: -688038442099494136}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 2376
+--- !u!114 &-7985495191551360131
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Booster/SFX_ShieldBreak
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Booster/SFX_ShieldBreak
+  Guid:
+    Data1: -2093635141
+    Data2: 1218710731
+    Data3: -803502458
+    Data4: -1091783627
+  Banks:
+  - {fileID: -688038442099494136}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 992
 --- !u!114 &-7527753696114565607
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -71,13 +125,40 @@ MonoBehaviour:
   Path: ../../SFXAnimalGo/Build/Mobile/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639318240310913833
+  lastModified: 639333483385325361
   FileSizes:
   - Name: Desktop
-    Value: 1550
+    Value: 2086
   - Name: Mobile
-    Value: 1550
+    Value: 2086
   Exists: 1
+--- !u!114 &-5767355799548352296
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Result/SFX_Reward
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Result/SFX_Reward
+  Guid:
+    Data1: 2031496883
+    Data2: 1120256903
+    Data3: 301434046
+    Data4: 1636039497
+  Banks:
+  - {fileID: -688038442099494136}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1488
 --- !u!114 &-5118619845171417220
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -206,6 +287,60 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 108591
+--- !u!114 &-1232135230391266776
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Skill/SFX_ObstacleBreak
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Skill/SFX_ObstacleBreak
+  Guid:
+    Data1: -1864165837
+    Data2: 1080246024
+    Data3: -1329279574
+    Data4: -897293947
+  Banks:
+  - {fileID: -688038442099494136}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 2112
+--- !u!114 &-822164179392839418
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/BGM_Home
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/BGM_Home
+  Guid:
+    Data1: -1089828066
+    Data2: 1307710566
+    Data3: 1304706987
+    Data4: 620186019
+  Banks:
+  - {fileID: -688038442099494136}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 39915
 --- !u!114 &-688038442099494136
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -221,10 +356,10 @@ MonoBehaviour:
   Path: ../../SFXAnimalGo/Build/Mobile/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 639318240310913833
+  lastModified: 639333483385325361
   FileSizes:
   - Name: Mobile
-    Value: 1561824
+    Value: 2254944
   Exists: 1
 --- !u!114 &11400000
 MonoBehaviour:
@@ -252,6 +387,16 @@ MonoBehaviour:
   - {fileID: 9067108882275317405}
   - {fileID: 2875413136954325310}
   - {fileID: 937377102942660272}
+  - {fileID: 3292402617171020685}
+  - {fileID: 6713502571487509092}
+  - {fileID: -7985495191551360131}
+  - {fileID: 7427188735028849184}
+  - {fileID: -1232135230391266776}
+  - {fileID: -8592075671874839553}
+  - {fileID: 5309721137147083971}
+  - {fileID: 753269317907954522}
+  - {fileID: -5767355799548352296}
+  - {fileID: -822164179392839418}
   EditorParameters:
   - {fileID: -5118619845171417220}
   MasterBanks:
@@ -259,7 +404,7 @@ MonoBehaviour:
   StringsBanks:
   - {fileID: -6504073709531194875}
   cacheVersion: 131861
-  cacheTime: 639318240310913833
+  cacheTime: 639333483385325361
   SerializableEventsDict:
   - key: event:/BGM_Gameplay
     index: 0
@@ -281,6 +426,53 @@ MonoBehaviour:
     index: 8
   - key: event:/SFX_Car
     index: 9
+  - key: event:/Booster/SFX_BoosterPickup
+    index: 10
+  - key: event:/Booster/SFX_BoosterActivate
+    index: 11
+  - key: event:/Booster/SFX_ShieldBreak
+    index: 12
+  - key: event:/Skill/SFX_SkillDuration
+    index: 13
+  - key: event:/Skill/SFX_ObstacleBreak
+    index: 14
+  - key: event:/Skill/SFX_SkillActivate
+    index: 15
+  - key: event:/Result/SFX_GameOver
+    index: 16
+  - key: event:/Result/SFX_LevelCompleted
+    index: 17
+  - key: event:/Result/SFX_Reward
+    index: 18
+  - key: event:/BGM_Home
+    index: 19
+--- !u!114 &753269317907954522
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Result/SFX_LevelCompleted
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Result/SFX_LevelCompleted
+  Guid:
+    Data1: 278799145
+    Data2: 1227484005
+    Data3: -1069538929
+    Data4: 1871840472
+  Banks:
+  - {fileID: -688038442099494136}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 3918
 --- !u!114 &937377102942660272
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -335,6 +527,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
+--- !u!114 &3292402617171020685
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Booster/SFX_BoosterPickup
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Booster/SFX_BoosterPickup
+  Guid:
+    Data1: -119206318
+    Data2: 1116557425
+    Data3: -946299498
+    Data4: 2776527
+  Banks:
+  - {fileID: -688038442099494136}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1536
 --- !u!114 &4136841699053491276
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -359,6 +578,33 @@ MonoBehaviour:
   IsGlobal: 0
   Labels: []
   Exists: 1
+--- !u!114 &5309721137147083971
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Result/SFX_GameOver
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Result/SFX_GameOver
+  Guid:
+    Data1: 287826435
+    Data2: 1155417086
+    Data3: 1392608183
+    Data4: -196935265
+  Banks:
+  - {fileID: -688038442099494136}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 5688
 --- !u!114 &5364354282452725181
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -413,6 +659,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
+--- !u!114 &6713502571487509092
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Booster/SFX_BoosterActivate
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Booster/SFX_BoosterActivate
+  Guid:
+    Data1: -561880715
+    Data2: 1315376974
+    Data3: -1117316209
+    Data4: -783081320
+  Banks:
+  - {fileID: -688038442099494136}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1824
 --- !u!114 &6941728514639850581
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -440,6 +713,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
+--- !u!114 &7427188735028849184
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Skill/SFX_SkillDuration
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Skill/SFX_SkillDuration
+  Guid:
+    Data1: 1506179634
+    Data2: 1167598112
+    Data3: -78529634
+    Data4: -1208288551
+  Banks:
+  - {fileID: -688038442099494136}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1488
 --- !u!114 &7982916471473779363
 MonoBehaviour:
   m_ObjectHideFlags: 0

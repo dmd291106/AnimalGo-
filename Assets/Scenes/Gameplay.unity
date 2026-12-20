@@ -5861,6 +5861,7 @@ MonoBehaviour:
   currentLevelData: {fileID: 0}
   currentProgress: 0
   isCompleted: 0
+  isEndlessMode: 0
   onObjectiveCompleted:
     m_PersistentCalls:
       m_Calls:
@@ -6402,6 +6403,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ObjectiveUI
   objectiveText: {fileID: 1476127813}
   progressFill: {fileID: 208837849}
+  objectivePanel: {fileID: 1067030701}
 --- !u!1 &1126801407
 GameObject:
   m_ObjectHideFlags: 0
@@ -14617,6 +14619,69 @@ MonoBehaviour:
       Data3: 0
       Data4: 0
     Path: 
+  boosterPickupEvent:
+    Guid:
+      Data1: -119206318
+      Data2: 1116557425
+      Data3: -946299498
+      Data4: 2776527
+    Path: event:/booster/SFX_BoosterPickup
+  boosterActivateEvent:
+    Guid:
+      Data1: -561880715
+      Data2: 1315376974
+      Data3: -1117316209
+      Data4: -783081320
+    Path: event:/booster/SFX_BoosterActivate
+  shieldBreakEvent:
+    Guid:
+      Data1: -2093635141
+      Data2: 1218710731
+      Data3: -803502458
+      Data4: -1091783627
+    Path: event:/booster/SFX_ShieldBreak
+  skillActivateEvent:
+    Guid:
+      Data1: -801151599
+      Data2: 1090586811
+      Data3: 898884993
+      Data4: -814159098
+    Path: event:/Skill/SFX_SkillActivate
+  skillDurationEvent:
+    Guid:
+      Data1: 1506179634
+      Data2: 1167598112
+      Data3: -78529634
+      Data4: -1208288551
+    Path: event:/Skill/SFX_SkillDuration
+  obstacleBreakEvent:
+    Guid:
+      Data1: -1864165837
+      Data2: 1080246024
+      Data3: -1329279574
+      Data4: -897293947
+    Path: event:/Skill/SFX_ObstacleBreak
+  levelCompletedEvent:
+    Guid:
+      Data1: 278799145
+      Data2: 1227484005
+      Data3: -1069538929
+      Data4: 1871840472
+    Path: event:/Result/SFX_LevelCompleted
+  gameOverEvent:
+    Guid:
+      Data1: 287826435
+      Data2: 1155417086
+      Data3: 1392608183
+      Data4: -196935265
+    Path: event:/Result/SFX_GameOver
+  rewardEvent:
+    Guid:
+      Data1: 2031496883
+      Data2: 1120256903
+      Data3: 301434046
+      Data4: 1636039497
+    Path: event:/Result/SFX_Reward
   coinEvent:
     Guid:
       Data1: -2081843106

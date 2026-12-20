@@ -1,5 +1,4 @@
-﻿
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
@@ -256,6 +255,12 @@ public class BoosterUpgradeUI : MonoBehaviour
             return;
         }
 
+        // Phát SFX nâng cấp thành công
+        if (SFXManager.Instance != null)
+        {
+            SFXManager.Instance.PlayReward();
+        }
+
         Debug.Log(
             "Shield upgraded: " + PlayerData.ShieldLevel
         );
@@ -274,6 +279,12 @@ public class BoosterUpgradeUI : MonoBehaviour
         {
             ShowNotification("NOT ENOUGH COINS");
             return;
+        }
+
+        // Phát SFX nâng cấp thành công
+        if (SFXManager.Instance != null)
+        {
+            SFXManager.Instance.PlayReward();
         }
 
         Debug.Log(

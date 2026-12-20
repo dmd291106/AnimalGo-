@@ -1,5 +1,4 @@
-
-using UnityEngine;
+﻿using UnityEngine;
 
 public class PlayerMagnet : MonoBehaviour
 {
@@ -27,6 +26,7 @@ public class PlayerMagnet : MonoBehaviour
         magnetDuration = PlayerData.MagnetDuration;
         magnetRadius = PlayerData.MagnetArea;
     }
+
     private void Update()
     {
         if (!IsActive) return;
@@ -47,6 +47,9 @@ public class PlayerMagnet : MonoBehaviour
     {
         IsActive = true;
         RemainingTime = magnetDuration;
+
+        // Phát SFX kích hoạt Booster
+        SFXManager.Instance?.PlayBoosterActivate();
     }
 
     private void AttractCoins()

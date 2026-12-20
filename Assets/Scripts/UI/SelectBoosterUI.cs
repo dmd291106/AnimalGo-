@@ -1,5 +1,4 @@
-﻿
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
@@ -36,6 +35,9 @@ public class SelectBoosterUI : MonoBehaviour
 
     private bool isStarting;
 
+    private bool IsEndlessSelected =>
+        selectedLevel == LevelManager.EndlessLevel;
+
     private void Awake()
     {
         Instance = this;
@@ -59,7 +61,10 @@ public class SelectBoosterUI : MonoBehaviour
         PlayerData.OnDataChanged -= RefreshUI;
     }
 
-    // Mở popup từ nút Play ở Home
+    // =========================
+    // OPEN CURRENT LEVEL
+    // =========================
+
     public void OpenCurrentLevel()
     {
         if (LevelManager.Instance == null)
@@ -68,7 +73,19 @@ public class SelectBoosterUI : MonoBehaviour
         OpenPopup(LevelManager.Instance.CurrentLevel);
     }
 
-    // Mở popup theo level được chọn
+    // =========================
+    // OPEN ENDLESS MODE
+    // =========================
+
+    public void OpenEndlessMode()
+    {
+        OpenPopup(LevelManager.EndlessLevel);
+    }
+
+    // =========================
+    // OPEN POPUP
+    // =========================
+
     public void OpenPopup(int level)
     {
         if (LevelManager.Instance == null)
@@ -95,8 +112,22 @@ public class SelectBoosterUI : MonoBehaviour
         RefreshUI();
     }
 
+    // =========================
+    // LEVEL INFORMATION
+    // =========================
+
     private void UpdateLevelInformation()
     {
+        // Endless Mode
+        if (IsEndlessSelected)
+        {
+            levelText.text = "ENDLESS MODE";
+            objectiveText.text = "RUN AS FAR AS YOU CAN!";
+
+            return;
+        }
+
+        // Level thông thường
         levelText.text = "LEVEL " + selectedLevel;
 
         objectiveText.text = "OBJECTIVE NOT FOUND";
@@ -118,7 +149,10 @@ public class SelectBoosterUI : MonoBehaviour
             selectedLevel);
     }
 
-    // Chọn hoặc bỏ chọn Shield
+    // =========================
+    // TOGGLE SHIELD
+    // =========================
+
     private void ToggleShield()
     {
         if (PlayerData.ShieldCount <= 0)
@@ -129,7 +163,10 @@ public class SelectBoosterUI : MonoBehaviour
         RefreshUI();
     }
 
-    // Chọn hoặc bỏ chọn Magnet
+    // =========================
+    // TOGGLE MAGNET
+    // =========================
+
     private void ToggleMagnet()
     {
         if (PlayerData.MagnetCount <= 0)
@@ -140,7 +177,10 @@ public class SelectBoosterUI : MonoBehaviour
         RefreshUI();
     }
 
-    // Cập nhật giao diện
+    // =========================
+    // REFRESH UI
+    // =========================
+
     private void RefreshUI()
     {
         int shieldCount = PlayerData.ShieldCount;
@@ -168,7 +208,10 @@ public class SelectBoosterUI : MonoBehaviour
             magnetSelectedRing.SetActive(magnetSelected);
     }
 
-    // Đóng popup
+    // =========================
+    // CLOSE POPUP
+    // =========================
+
     public void ClosePopup()
     {
         if (isStarting)
@@ -182,7 +225,10 @@ public class SelectBoosterUI : MonoBehaviour
         selectBoosterPanel.SetActive(false);
     }
 
-    // Bắt đầu màn chơi
+    // =========================
+    // START GAME
+    // =========================
+
     public void StartLevel()
     {
         if (isStarting)
@@ -204,8 +250,12 @@ public class SelectBoosterUI : MonoBehaviour
             magnetSelected
         );
 
+        string modeName = IsEndlessSelected
+            ? "ENDLESS MODE"
+            : "LEVEL " + selectedLevel;
+
         Debug.Log(
-            "[SelectBooster] Level: " + selectedLevel +
+            "[SelectBooster] Mode: " + modeName +
             " | Shield: " + shieldSelected +
             " | Magnet: " + magnetSelected
         );

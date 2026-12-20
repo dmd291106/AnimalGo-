@@ -1,5 +1,4 @@
-﻿
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
@@ -92,6 +91,12 @@ public class LevelCompletedUI : MonoBehaviour
         // Hiển thị popup
         overlay.SetActive(true);
         levelCompletedPanel.SetActive(true);
+
+        // Phát âm thanh hoàn thành Level
+        if (SFXManager.Instance != null)
+        {
+            SFXManager.Instance.PlayLevelCompleted();
+        }
 
         // Dừng Gameplay
         Time.timeScale = 0f;

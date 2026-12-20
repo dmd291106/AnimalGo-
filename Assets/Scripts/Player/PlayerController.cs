@@ -56,6 +56,9 @@ public class PlayerController : MonoBehaviour
     public bool isGameStarted = true;
     public bool isGameOver = false;
     public bool isLevelCompleted = false;
+    public bool IsEndlessMode =>
+    LevelManager.Instance != null &&
+    LevelManager.Instance.IsEndlessMode;
 
     // =========================
     // ANIMAL SKILL
@@ -568,9 +571,15 @@ public class PlayerController : MonoBehaviour
     // =========================
 
     private void SpawnObstacleBreakVFX(
-        Vector3 hitPosition
-    )
+    Vector3 hitPosition
+)
     {
+        // Phát âm thanh phá hủy vật cản
+        if (SFXManager.Instance != null)
+        {
+            SFXManager.Instance.PlayObstacleBreak();
+        }
+
         if (obstacleBreakVFX == null)
         {
             if (debugBreakVFX)
@@ -583,19 +592,18 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
-        // Nang VFX len de tranh bi mat dat che
+        // Nâng VFX lên để tránh bị mặt đất che
         Vector3 spawnPosition =
             hitPosition +
             Vector3.up * obstacleBreakHeightOffset;
 
-        // Tao VFX doc lap voi chuong ngai vat
+        // Tạo VFX độc lập với chướng ngại vật
         GameObject vfx = Instantiate(
             obstacleBreakVFX,
             spawnPosition,
             Quaternion.identity
         );
 
-        // Dam bao GameObject duoc kich hoat
         if (!vfx.activeSelf)
         {
             vfx.SetActive(true);
@@ -675,6 +683,9 @@ public class PlayerController : MonoBehaviour
 
     public void CompleteLevel()
     {
+        if (IsEndlessMode)
+            return;
+
         if (isGameOver || isLevelCompleted)
             return;
 

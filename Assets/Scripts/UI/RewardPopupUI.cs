@@ -1,5 +1,4 @@
-﻿
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
@@ -51,6 +50,12 @@ public class RewardPopupUI : MonoBehaviour
         rewardPopup.transform.SetAsLastSibling();
 
         rewardPopup.SetActive(true);
+
+        // Phát âm thanh nhận thưởng
+        if (SFXManager.Instance != null)
+        {
+            SFXManager.Instance.PlayReward();
+        }
     }
 
     // =========================

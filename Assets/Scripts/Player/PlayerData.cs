@@ -1,5 +1,4 @@
-﻿
-using UnityEngine;
+﻿using UnityEngine;
 using System;
 
 public static class PlayerData
@@ -10,6 +9,7 @@ public static class PlayerData
 
     private const string TotalCoinsKey = "TotalCoins";
     private const string BestScoreKey = "BestScore";
+    private const string EndlessBestScoreKey = "EndlessBestScore";
     private const string TotalDiamondsKey = "TotalDiamonds";
 
     private const string ShieldCountKey = "ShieldCount";
@@ -51,8 +51,13 @@ public static class PlayerData
     public static int TotalDiamonds =>
         PlayerPrefs.GetInt(TotalDiamondsKey, 0);
 
+    // Best Score của Level thường
     public static int BestScore =>
         PlayerPrefs.GetInt(BestScoreKey, 0);
+
+    // Best Score riêng của Endless
+    public static int EndlessBestScore =>
+        PlayerPrefs.GetInt(EndlessBestScoreKey, 0);
 
     public static int ShieldCount =>
         PlayerPrefs.GetInt(ShieldCountKey, 0);
@@ -248,8 +253,6 @@ public static class PlayerData
                (level - 1) * AreaPerLevel;
     }
 
-    // Thông số hiện tại của Booster
-
     public static float ShieldDuration =>
         GetBoosterDuration(ShieldLevel);
 
@@ -348,7 +351,7 @@ public static class PlayerData
     }
 
     // =========================
-    // BEST SCORE
+    // NORMAL LEVEL BEST SCORE
     // =========================
 
     public static void UpdateBestScore(int score)
@@ -361,6 +364,57 @@ public static class PlayerData
             );
 
             SaveData();
+        }
+    }
+
+    // =========================
+    // ENDLESS BEST SCORE
+    // =========================
+
+    public static void UpdateEndlessBestScore(int score)
+    {
+        if (score > EndlessBestScore)
+        {
+            PlayerPrefs.SetInt(
+                EndlessBestScoreKey,
+                score
+            );
+
+            SaveData();
+
+            Debug.Log(
+                "[PlayerData] New Endless Best Score: " +
+                EndlessBestScore
+            );
+        }
+    }
+
+    // =========================
+    // GET BEST SCORE BY MODE
+    // =========================
+
+    public static int GetBestScore(bool isEndless)
+    {
+        return isEndless
+            ? EndlessBestScore
+            : BestScore;
+    }
+
+    // =========================
+    // UPDATE BEST SCORE BY MODE
+    // =========================
+
+    public static void UpdateBestScore(
+        int score,
+        bool isEndless)
+    {
+        if (isEndless)
+        {
+            UpdateEndlessBestScore(score);
+        }
+        else
+        {
+            UpdateBestScore(score);
         }
     }
 
